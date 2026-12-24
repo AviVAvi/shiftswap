@@ -1,0 +1,33 @@
+# docker compose up --build, then open http://localhost:8080
+name: shiftswap
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ConnectionStrings__Default: Host=db;Database=shiftswap;Username=shiftswap;Password=shiftswap
+      Demo__Enabled: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: shiftswap
+      POSTGRES_USER: shiftswap
+      POSTGRES_PASSWORD: shiftswap # local only: the database isn't published outside this network
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP, because the first-run setup server only listens on a socket and would look ready too early.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "shiftswap", "-d", "shiftswap"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ShiftSwap.Api/ShiftSwap.Api.csproj" />
+    <Project Path="src/ShiftSwap.Domain/ShiftSwap.Domain.csproj" />
+    <Project Path="src/ShiftSwap.Infrastructure/ShiftSwap.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ShiftSwap.ApiTests/ShiftSwap.ApiTests.csproj" />
+    <Project Path="tests/ShiftSwap.UnitTests/ShiftSwap.UnitTests.csproj" />
+  </Folder>
+</Solution>

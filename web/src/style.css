@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-pine-950: #0d2720;
+  --color-pine-900: #14382f;
+  --color-pine-700: #1f5b4a;
+  --color-pine-600: #2a7360;
+  --color-pine-100: #dcebe4;
+  --color-pine-50: #edf4f0;
+
+  --color-ink: #16241f;
+  --color-muted: #55655e;
+  --color-line: #d5ddd8;
+  --color-field: #7c8b84;
+  --color-page: #f3f6f4;
+
+  --color-lamp: #f2c14e;
+
+  /* Shift positions */
+  --color-pos-green: #d3eadd;
+  --color-pos-ochre: #f8e4b8;
+  --color-pos-blue: #d5e4f5;
+  --color-pos-plum: #ecdcf0;
+  --color-pos-clay: #f7dacd;
+
+  --color-warn-bg: #fdeceb;
+  --color-warn: #a32a2a;
+  --color-wait-bg: #fdf1d3;
+  --color-wait: #7a5200;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-page font-sans text-ink antialiased; }
+  button, select, summary, label:has(input[type='radio']) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-pine-600); outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+  dialog::backdrop { background: rgb(13 39 32 / 0.55); }
+}
+
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-semibold transition-colors disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-pine-700 text-white enabled:hover:bg-pine-900; }
+@utility btn-quiet { @apply btn border border-line bg-white text-ink enabled:hover:border-pine-600 enabled:hover:bg-pine-50; }
+@utility btn-danger { @apply btn border border-line bg-white text-warn enabled:hover:border-warn enabled:hover:bg-warn-bg; }
+@utility field { @apply min-h-11 w-full rounded-lg border border-field bg-white px-3 text-base text-ink; }
+@utility label { @apply mb-1.5 block text-sm font-semibold; }
+@utility card { @apply rounded-xl border border-line bg-white; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
